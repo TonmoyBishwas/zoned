@@ -3,7 +3,8 @@ import { isBlocked } from "./schedule.js";
 const ALARM = "zoned-tick";
 
 async function closeBlockedTabs() {
-  const { rules = [] } = await chrome.storage.local.get("rules");
+  const { rules = [], pausedUntil = 0 } = await chrome.storage.local.get(["rules", "pausedUntil"]);
+  if (Date.now() < pausedUntil) return;
   const tabs = await chrome.tabs.query({});
   const now = new Date();
   const blocked = tabs.filter((t) => isBlocked(t.pendingUrl || t.url || "", rules, now));

@@ -20,6 +20,11 @@ Keep that folder where it is: the browser loads the extension from it.
 
 Instagram now opens only between 1 PM and 2 PM.
 
+## Pause
+
+Click the Zoned icon and pick 1, 3, 5, 10 or 30 minutes. Blocking is off for every listed site until
+the countdown ends, then tabs that are outside their time are closed. **Resume blocking** ends the pause early.
+
 ## How it behaves
 
 - A rule covers the whole site, including subdomains such as `www.` and `help.`.

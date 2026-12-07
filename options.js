@@ -74,9 +74,10 @@ function slotEditor(site, old) {
 }
 
 async function render() {
-  const rules = await load();
+  const { rules = [], pausedUntil = 0 } = await chrome.storage.local.get(["rules", "pausedUntil"]);
+  const paused = Date.now() < pausedUntil;
   const items = rules.map((rule) => {
-    const state = isOpenNow(rule) ? "open now" : "blocked now";
+    const state = paused ? "blocking paused" : isOpenNow(rule) ? "open now" : "blocked now";
     const remove = button("Remove site", () => removeSite(rule.site));
 
     const times = rule.windows.map((w) => {

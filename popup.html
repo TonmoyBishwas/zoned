@@ -7,10 +7,19 @@
     body { width: 280px; padding: 14px; }
     ul { margin-bottom: 12px; }
     button { width: 100%; }
+    #pause { margin-bottom: 12px; }
+    #pause p { margin: 8px 0 6px; }
+    .choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .choices button { padding: 5px 0; }
   </style>
 </head>
 <body>
   <h1>Zoned</h1>
+  <section id="pause">
+    <p id="status" role="status"></p>
+    <div id="choices" class="choices"></div>
+    <button id="resume" hidden>Resume blocking</button>
+  </section>
   <ul id="list"></ul>
   <button id="manage" class="primary">Manage sites</button>
   <script type="module" src="popup.js"></script>
