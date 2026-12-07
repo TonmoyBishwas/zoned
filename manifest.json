@@ -2,5 +2,14 @@
   "manifest_version": 3,
   "name": "Zoned",
   "version": "1.0.0",
-  "description": "Open chosen websites only during the times you set. Outside them, the tab is closed."
+  "description": "Open chosen websites only during the times you set. Outside them, the tab is closed.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
 }
