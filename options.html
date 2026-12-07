@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zoned – your sites</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Zoned</h1>
+    <p>A listed site opens only during its times. Outside them, its tab is closed.</p>
+
+    <form id="form">
+      <label class="wide">Website link
+        <input id="site" placeholder="https://www.instagram.com" required autocomplete="off">
+      </label>
+      <label>From <input id="start" type="time" value="13:00" required></label>
+      <label>To <input id="end" type="time" value="14:00" required></label>
+      <button class="primary">Add</button>
+    </form>
+    <p id="error" role="alert"></p>
+
+    <ul id="list"></ul>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
