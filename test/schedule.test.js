@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseSite, findRule, inWindow, isBlocked, formatWindow } from "../schedule.js";
+import { parseSite, findRule, inWindow, isBlocked, formatWindow, replaceWindow } from "../schedule.js";
 
 const at = (h, m = 0) => new Date(2026, 0, 1, h, m);
 const rules = [{ site: "instagram.com", windows: [{ start: "13:00", end: "14:00" }] }];
@@ -38,6 +38,14 @@ test("a window can run past midnight", () => {
 
 test("sites without a rule are never blocked", () => {
   assert.equal(isBlocked("https://example.com", rules, at(9)), false);
+});
+
+test("replaceWindow edits in place and merges duplicates", () => {
+  const a = { start: "09:00", end: "10:00" };
+  const b = { start: "13:00", end: "14:00" };
+  const c = { start: "15:00", end: "16:00" };
+  assert.deepEqual(replaceWindow([a, b], { ...a }, c), [c, b]);
+  assert.deepEqual(replaceWindow([a, b], b, { ...a }), [a]);
 });
 
 test("times are shown in 12-hour form", () => {

@@ -50,6 +50,14 @@ export function isBlocked(url, rules, date = new Date()) {
   return rule !== null && !isOpenNow(rule, date);
 }
 
+const sameWindow = (a, b) => a.start === b.start && a.end === b.end;
+
+/** Replaces one time slot in place. A slot edited to match another one is merged with it. */
+export function replaceWindow(windows, old, next) {
+  const updated = windows.map((w) => (sameWindow(w, old) ? next : w));
+  return updated.filter((w, i) => updated.findIndex((other) => sameWindow(w, other)) === i);
+}
+
 /** "13:00" -> "1:00 PM" */
 export function formatTime(hhmm) {
   const [h, m] = hhmm.split(":").map(Number);

@@ -24,6 +24,7 @@ Instagram now opens only between 1 PM and 2 PM.
 
 - A rule covers the whole site, including subdomains such as `www.` and `help.`.
 - Add the same site again to give it more than one time slot.
+- To change a slot, click **Edit** next to it, set the new times and click **Save**.
 - Times are daily, in your computer's local time. A slot such as 11 PM to 1 AM runs past midnight.
 - The end time is exclusive: a 1–2 PM slot closes at 2:00. Tabs already open are closed within about a minute.
 - If the closed tab was the only one in its window, a new empty tab replaces it so the window stays open.

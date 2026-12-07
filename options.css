@@ -3,5 +3,7 @@ form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
 label { display: grid; gap: 4px; }
 .wide { flex-basis: 100%; }
 #error { color: #d92d20; margin: 8px 0; min-height: 1.5em; }
-.times { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.times button { border-radius: 99px; padding: 3px 10px; }
+.times { display: grid; gap: 6px; margin-top: 8px; }
+.slot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.slot > span:first-child { margin-right: auto; }
+.slot button, .slot input { padding: 3px 10px; }
